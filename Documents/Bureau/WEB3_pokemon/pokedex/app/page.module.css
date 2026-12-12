@@ -1,0 +1,320 @@
+.page {
+  --background: #fafafa;
+  --foreground: #fff;
+
+  --text-primary: #000;
+  --text-secondary: #666;
+
+  --button-primary-hover: #383838;
+  --button-secondary-hover: #f2f2f2;
+  --button-secondary-border: #ebebeb;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-geist-sans);
+  background-color: var(--background);
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  max-width: 800px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  background-color: var(--foreground);
+  padding: 120px 60px;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 24px;
+}
+
+.intro h1 {
+  max-width: 320px;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 48px;
+  letter-spacing: -2.4px;
+  text-wrap: balance;
+  color: var(--text-primary);
+}
+
+.intro p {
+  max-width: 440px;
+  font-size: 18px;
+  line-height: 32px;
+  text-wrap: balance;
+  color: var(--text-secondary);
+}
+
+.intro a {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.ctas {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  max-width: 440px;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.ctas a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 128px;
+  border: 1px solid transparent;
+  transition: 0.2s;
+  cursor: pointer;
+  width: fit-content;
+  font-weight: 500;
+}
+
+a.primary {
+  background: var(--text-primary);
+  color: var(--background);
+  gap: 8px;
+}
+
+a.secondary {
+  border-color: var(--button-secondary-border);
+}
+
+/* Enable hover only on non-touch devices */
+@media (hover: hover) and (pointer: fine) {
+  a.primary:hover {
+    background: var(--button-primary-hover);
+    border-color: transparent;
+  }
+
+  a.secondary:hover {
+    background: var(--button-secondary-hover);
+    border-color: transparent;
+  }
+}
+
+@media (max-width: 600px) {
+  .main {
+    padding: 48px 24px;
+  }
+
+  .intro {
+    gap: 16px;
+  }
+
+  .intro h1 {
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -1.92px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .logo {
+    filter: invert();
+  }
+
+  .page {
+    --background: #000;
+    --foreground: #000;
+
+    --text-primary: #ededed;
+    --text-secondary: #999;
+
+    --button-primary-hover: #ccc;
+    --button-secondary-hover: #1a1a1a;
+    --button-secondary-border: #1a1a1a;
+  }
+}
+
+.code {
+  font-family: var(--font-geist-mono);
+  font-size: 0.9em;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  padding: 0.1em 0.4em;
+  border-radius: 6px;
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.signature {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #f8fafc;
+  background-color: #1e293b;
+  border: 1px solid #64748b;
+}
+
+.pokedexMain {
+  width: 100%;
+  max-width: 1200px;
+  padding: 40px 24px;
+  background-color: #0f172a;
+  color: #f1f5f9;
+  border-radius: 16px;
+}
+
+.pokedexMain p {
+  color: #94a3b8;
+}
+
+.pokedexGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.card {
+  width: 175px;
+  background-color: #1e293b;
+  border: 2px solid #475569;
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.cardImg {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  display: block;
+  margin: 8px auto;
+}
+
+.cardId {
+  font-size: 0.85rem;
+  font-weight: bold;
+  opacity: 0.85;
+}
+
+.cardName {
+  margin-top: 6px;
+  text-transform: capitalize;
+  font-size: 1.05rem;
+}
+
+.cardType {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  text-transform: capitalize;
+  background-color: rgba(15, 23, 42, 0.55);
+  border: 1px solid currentColor;
+}
+
+/* Couleurs sombres par type principal */
+.type_grass {
+  background-color: #143626;
+  border-color: #4ade80;
+  color: #dcfce7;
+}
+
+.type_fire {
+  background-color: #3f1818;
+  border-color: #fb7185;
+  color: #ffe4e6;
+}
+
+.type_water {
+  background-color: #132a46;
+  border-color: #38bdf8;
+  color: #e0f2fe;
+}
+
+.type_electric {
+  background-color: #3a3111;
+  border-color: #facc15;
+  color: #fef9c3;
+}
+
+.type_bug {
+  background-color: #273314;
+  border-color: #a3e635;
+  color: #ecfccb;
+}
+
+.type_poison {
+  background-color: #2d183d;
+  border-color: #c084fc;
+  color: #f3e8ff;
+}
+
+.type_psychic {
+  background-color: #3f162c;
+  border-color: #f472b6;
+  color: #fce7f3;
+}
+
+.type_ground,
+.type_rock {
+  background-color: #36281c;
+  border-color: #d6a679;
+  color: #f5ebe0;
+}
+
+.type_fighting {
+  background-color: #3b1c14;
+  border-color: #fb923c;
+  color: #ffedd5;
+}
+
+.type_fairy {
+  background-color: #3d192e;
+  border-color: #f9a8d4;
+  color: #fdf2f8;
+}
+
+.type_dragon {
+  background-color: #1e1b4b;
+  border-color: #818cf8;
+  color: #e0e7ff;
+}
+
+.type_ghost {
+  background-color: #241938;
+  border-color: #a78bfa;
+  color: #ede9fe;
+}
+
+.type_ice {
+  background-color: #13313d;
+  border-color: #67e8f9;
+  color: #cffafe;
+}
+
+.type_normal {
+  background-color: #27272a;
+  border-color: #a1a1aa;
+  color: #f4f4f5;
+}
