@@ -81,3 +81,33 @@
 .searchButton:hover {
   background-color: #1d4ed8;
 }
+
+.section {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #bfdbfe;
+  text-align: left;
+}
+
+.sectionTitle {
+  margin: 0 0 0.75rem;
+  color: #1e3a8a;
+  font-size: 1rem;
+}
+
+.abilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.abilityBadge {
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
