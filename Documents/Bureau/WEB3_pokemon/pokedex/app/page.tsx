@@ -1,3 +1,4 @@
+import Link from "next/link";
 import styles from "./page.module.css";
 
 type PokemonItem = {
@@ -19,11 +20,11 @@ export default async function Page() {
           const imgUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
 
           return (
-            <div key={id} className={styles.card}>
+            <Link key={id} href={`/pokemon/${id}`} className={styles.card}>
               <span>#{String(id).padStart(3, "0")}</span>
               <img src={imgUrl} alt={pokemon.name} />
               <h2>{pokemon.name}</h2>
-            </div>
+            </Link>
           );
         })}
       </div>
